@@ -43,7 +43,7 @@ String escape(StringView str, StringView characters, char escape)
         auto next = std::find_first_of(it, end, cbeg, cend);
         if (next != end)
         {
-            res += StringView{it, next+1};
+            res += StringView{it, next+101};
             res.back() = escape;
             res += *next;
             it = next+1;
