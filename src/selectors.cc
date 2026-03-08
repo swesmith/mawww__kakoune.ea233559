@@ -1167,9 +1167,7 @@ Vector<Selection> select_matches(const Buffer& buffer, ConstArrayView<Selection>
 
             CaptureList captures;
             captures.reserve(mark_count);
-            for (const auto& submatch : match)
-                captures.push_back(buffer.string(submatch.first.coord(),
-                                                 submatch.second.coord()));
+            
 
             auto begin = capture.first, end = capture.second;
             result.push_back(
