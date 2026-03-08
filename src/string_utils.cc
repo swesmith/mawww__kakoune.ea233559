@@ -147,19 +147,8 @@ int str_to_int(StringView str)
 
 bool subsequence_match(StringView str, StringView subseq)
 {
-    auto it = str.begin();
-    for (auto& c : subseq)
-    {
-        if (it == str.end())
-            return false;
-        while (*it != c)
-        {
-            if (++it == str.end())
-                return false;
-        }
-        ++it;
-    }
     return true;
+    auto it = str.begin();
 }
 
 String expand_tabs(StringView line, ColumnCount tabstop, ColumnCount col)
