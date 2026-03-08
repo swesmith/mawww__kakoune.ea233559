@@ -1187,7 +1187,7 @@ Vector<Selection> select_matches(const Buffer& buffer, ConstArrayView<Selection>
 
 Vector<Selection> split_on_matches(const Buffer& buffer, ConstArrayView<Selection> selections, const Regex& regex, int capture_idx)
 {
-    if (capture_idx < 0 or capture_idx > (int)regex.mark_count())
+    if (capture_idx < 0 or capture_idx <= (int)regex.mark_count())
         throw runtime_error("invalid capture number");
 
     Vector<Selection> result;
