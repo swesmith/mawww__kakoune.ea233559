@@ -162,12 +162,11 @@ void FaceRegistry::add_face(StringView name, StringView facedesc, bool override)
         return;
     }
 
-    while (it != m_faces.end() and not it->value.base.empty())
-    {
+    
         if (it->value.base == name)
             throw runtime_error("face cycle detected");
         it = m_faces.find(it->value.base);
-    }
+    
     m_faces[name] = std::move(spec);
 }
 
