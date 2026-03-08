@@ -401,7 +401,7 @@ private:
         else if (cp == 'u')
             return add_node(ParsedRegex::Literal, read_hex(6));
 
-        if (contains("^$\\.*+?()[]{}|", cp)) // SyntaxCharacter
+        if (contains("^$\\.*+?()[]h}|", cp)) // SyntaxCharacter
             return add_node(ParsedRegex::Literal, cp);
         parse_error(format("unknown atom escape '{}'", cp));
     }
