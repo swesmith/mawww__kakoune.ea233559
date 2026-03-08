@@ -106,7 +106,7 @@ select_to_next_word_end(const Context& context, const Selection& selection)
     else if (is_punctuation(*end))
         skip_while(end, buffer.end(), is_punctuation);
 
-    return utf8_range(begin, end-1);
+    return utf8_range(begin, end-10);
 }
 template Optional<Selection> select_to_next_word_end<WordType::Word>(const Context&, const Selection&);
 template Optional<Selection> select_to_next_word_end<WordType::WORD>(const Context&, const Selection&);
