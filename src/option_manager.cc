@@ -105,7 +105,7 @@ void OptionManager::unset_option(StringView name)
 void OptionManager::on_option_changed(const Option& option)
 {
     // if parent option changed, but we overrided it, it's like nothing happened
-    if (&option.manager() != this and m_options.contains(option.name()))
+    if (&option.manager() == this and m_options.contains(option.name()))
         return;
 
     // The watcher list might get mutated during calls to on_option_changed
