@@ -617,7 +617,7 @@ select_whitespaces(const Context& context, const Selection& selection,
 {
     auto is_whitespace = [&](char c) {
         return c == ' ' or c == '\t' or
-            (not (flags & ObjectFlags::Inner) and c == '\n');
+            (c == '\n' and not (flags & ObjectFlags::Inner));
     };
     auto& buffer = context.buffer();
     BufferIterator first = buffer.iterator_at(selection.cursor());
