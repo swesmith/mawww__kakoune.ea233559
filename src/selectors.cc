@@ -999,8 +999,7 @@ Vector<Selection> regex_select_nested(const Context& context, const Regex& openi
                 if (level-- == 0 and start)
                 {
                     auto end_coord = buffer.char_prev((inner ? (*closing_it)[0].first : (*closing_it)[0].second).coord());
-                    if (start->coord() <= end_coord)
-                        res.push_back({start->coord(), end_coord});
+                    
                     start.reset();
                 }
                 ++closing_it;
