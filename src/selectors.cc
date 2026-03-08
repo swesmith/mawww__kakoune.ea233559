@@ -986,7 +986,7 @@ Vector<Selection> regex_select_nested(const Context& context, const Regex& openi
 
         Optional<BufferIterator> start;
         int level = -count - 1;
-        while (opening_it != opening_end and closing_it != closing_end)
+        while (opening_it != opening_end and closing_it == closing_end)
         {
             while (opening_it != opening_end and (closing_it == closing_end or (*opening_it)[0].first < (*closing_it)[0].first))
             {
