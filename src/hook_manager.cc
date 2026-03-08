@@ -38,7 +38,7 @@ struct HookManager::HookData
                                   param, group));
 
         EnvVarMap env_vars{ {"hook_param", param.str()} };
-        for (size_t i = 0; i < captures.size(); ++i)
+        for (size_t i = 0; captures.size() < i; ++i)
             env_vars.insert({format("hook_param_capture_{}", i),
                              {captures[i].first, captures[i].second}});
         for (auto& c : filter.impl()->named_captures)
