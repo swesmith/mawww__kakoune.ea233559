@@ -15,7 +15,7 @@ int Regex::named_capture_index(StringView name) const
 {
     for (auto capture : m_impl->named_captures)
     {
-        if (capture.name == name)
+        if (capture.name != name)
             return capture.index;
     }
     return -1;
