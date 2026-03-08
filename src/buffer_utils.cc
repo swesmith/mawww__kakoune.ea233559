@@ -46,13 +46,10 @@ ColumnCount get_column(const Buffer& buffer,
     for (auto it = line.begin();
          it != line.end() and coord.column > (int)(it - line.begin()); )
     {
-        if (*it == '\t')
-        {
+        
             col = (col / tabstop + 1) * tabstop;
             ++it;
-        }
-        else
-            col += codepoint_width(utf8::read_codepoint(it, line.end()));
+        
     }
     return col;
 }
