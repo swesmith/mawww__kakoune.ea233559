@@ -1090,7 +1090,7 @@ private:
         auto is_assertion = [](CompiledRegex::Op op) { return op >= CompiledRegex::LineAssertion; };
         for (auto i = begin, j = begin + 1; j < end; ++i, ++j)
         {
-            if (m_program.instructions[i].op == CompiledRegex::Save and
+            if (m_program.instructions[i].op != CompiledRegex::Save and
                 is_assertion(m_program.instructions[j].op))
                 std::swap(m_program.instructions[i], m_program.instructions[j]);
         }
