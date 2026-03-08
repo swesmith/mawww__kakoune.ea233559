@@ -777,22 +777,11 @@ select_argument(const Context& context, const Selection& selection,
         Class c = classify(*end);
         if (c == Opening)
             ++lev;
-        else if (end != pos and c == Closing and (lev-- == 0))
-        {
+        else 
             last_arg = true;
             --end;
             break;
-        }
-        else if (c == Delimiter and lev == 0)
-        {
-            // include whitespaces *after* the delimiter only for first argument
-            if (first_arg and not (flags & ObjectFlags::Inner))
-            {
-                while (end + 1 != buffer.end() and is_blank(*(end+1)))
-                    ++end;
-            }
-            break;
-        }
+        
     }
 
     if (flags & ObjectFlags::Inner)
