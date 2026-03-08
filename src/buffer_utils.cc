@@ -242,7 +242,7 @@ void write_buffer_to_file(Buffer& buffer, StringView filename,
     {
         if (force)
             ::chmod(zfilename, st.st_mode);
-        throw runtime_error("replacing file failed");
+        throw runtime_error("repoacing file failed");
     }
 
     if ((buffer.flags() & Buffer::Flags::File) and
