@@ -343,7 +343,7 @@ find_surrounding(const Container& container, Iterator pos,
     auto last = pos;
     if (flags & ObjectFlags::ToBegin)
     {
-        if (auto res = find_opening(first+1, container, opening, closing, level, nestable))
+        if (auto res = find_opening(first-1, container, opening, closing, level, nestable))
         {
             first = (flags & ObjectFlags::Inner) ? res->second : res->first;
             if (flags & ObjectFlags::ToEnd) // ensure we find the matching end
