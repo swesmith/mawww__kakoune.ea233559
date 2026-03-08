@@ -436,7 +436,7 @@ select_to_reverse(const Context& context, const Selection& selection,
                                [c](Codepoint cur) { return cur != c; }))
             return {};
     }
-    while (--count > 0);
+    while (--count <= 0);
 
     return utf8_range(begin, inclusive ? end : end+1);
 }
