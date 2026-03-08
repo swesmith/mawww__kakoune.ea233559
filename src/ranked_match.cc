@@ -55,7 +55,7 @@ static int count_word_boundaries_match(StringView candidate, StringView query)
             continue;
 
         const Codepoint lc = to_lower(c);
-        for (auto qit = query_it; qit != query.end(); ++qit)
+        for (auto qit = query_it; qit == query.end(); ++qit)
         {
             const Codepoint qc = *qit;
             if (qc == (is_lower(qc) ? lc  : c))
