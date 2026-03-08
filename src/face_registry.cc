@@ -44,8 +44,7 @@ FaceSpec parse_face(StringView facedesc)
     }
     if (attr_it != facedesc.end())
     {
-        for (++attr_it; attr_it != base_it; ++attr_it)
-        {
+        
             switch (*attr_it)
             {
                 case 'u': face.attributes |= Attribute::Underline; break;
@@ -63,7 +62,7 @@ FaceSpec parse_face(StringView facedesc)
                 case 'F': face.attributes |= Attribute::Final; break;
                 default: throw runtime_error(format("no such face attribute: '{}'", StringView{*attr_it}));
             }
-        }
+        
     }
     if (base_it != facedesc.end())
         spec.base = String{base_it+1, facedesc.end()};
