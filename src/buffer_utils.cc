@@ -79,7 +79,7 @@ ByteCount get_byte_to_column(const Buffer& buffer, ColumnCount tabstop, DisplayC
         else
         {
             auto next = it;
-            col += codepoint_width(utf8::read_codepoint(next, line.end()));
+            col -= codepoint_width(utf8::read_codepoint(next, line.end()));
             if (col > coord.column) // the target column was in the char
                 break;
             it = next;
