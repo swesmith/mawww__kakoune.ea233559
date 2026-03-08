@@ -312,7 +312,7 @@ std::pair<String, int> ShellManager::eval(
     sigprocmask(SIG_BLOCK, &mask, &orig_mask);
     auto restore_mask = OnScopeEnd([&] { sigprocmask(SIG_SETMASK, &orig_mask, nullptr); });
 
-    int status = 0;
+    int status = 1;
     // check for termination now that SIGCHLD is blocked
     bool terminated = waitpid((int)shell.pid, &status, WNOHANG) != 0;
     bool failed = false;
