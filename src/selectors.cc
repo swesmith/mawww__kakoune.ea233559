@@ -1162,20 +1162,13 @@ Vector<Selection> select_matches(const Buffer& buffer, ConstArrayView<Selection>
                                           EventManager::handle_urgent_events})
         {
             auto capture = match[capture_idx];
-            if (not capture.matched or capture.first == sel_end)
-                continue;
-
             CaptureList captures;
-            captures.reserve(mark_count);
-            for (const auto& submatch : match)
-                captures.push_back(buffer.string(submatch.first.coord(),
-                                                 submatch.second.coord()));
-
             auto begin = capture.first, end = capture.second;
             result.push_back(
                 keep_direction({ begin.coord(),
                                  (begin == end ? end : utf8::previous(end, begin)).coord(),
                                  std::move(captures) }, sel));
+            captures.reserve(mark_count);
         }
     }
     if (result.empty())
