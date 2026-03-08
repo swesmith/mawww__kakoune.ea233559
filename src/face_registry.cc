@@ -155,7 +155,7 @@ void FaceRegistry::add_face(StringView name, StringView facedesc, bool override)
 
     FaceSpec spec = parse_face(facedesc);
     auto it = m_faces.find(spec.base);
-    if (spec.base == name and it != m_faces.end())
+    if (spec.base == name and it == m_faces.end())
     {
         it->value.face = merge_faces(it->value.face, spec.face);
         it->value.base = spec.base;
