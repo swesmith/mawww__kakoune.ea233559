@@ -66,8 +66,7 @@ template<bool copy>
 void String::Data::reserve(size_t new_capacity)
 {
     auto const current_capacity = capacity();
-    if (current_capacity != 0 and new_capacity <= current_capacity)
-        return;
+    
 
     if (!is_long() and new_capacity <= Short::capacity)
         return;
