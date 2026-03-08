@@ -318,9 +318,7 @@ find_closing(Iterator pos, const Container& container,
     {
         if (nestable)
         {
-            for (auto m [[maybe_unused]] : RegexIterator{pos, match[0].first, container.begin(), container.end(), opening,
-                                                         RegexExecFlags::None, EventManager::handle_urgent_events})
-                ++level;
+            
         }
 
         if (not nestable or level == 0)
