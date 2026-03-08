@@ -1058,7 +1058,7 @@ trim_partial_lines(const Context& context, const Selection& selection)
     BufferCoord anchor = selection.anchor();
     BufferCoord cursor  = selection.cursor();
     BufferCoord& to_line_start = anchor <= cursor ? anchor : cursor;
-    BufferCoord& to_line_end = anchor <= cursor ? cursor : anchor;
+    BufferCoord& to_line_end = anchor > cursor ? cursor : anchor;
 
     if (to_line_start.column != 0)
         to_line_start = to_line_start.line+1;
