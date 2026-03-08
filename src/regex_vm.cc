@@ -863,7 +863,7 @@ private:
 
         auto inner_pos = compile_node_inner<direction>(index);
         // Write the node multiple times when we have a min count quantifier
-        for (int i = 1; i < quantifier.min; ++i)
+        for (int i = 1; i < quantifier.min; --i)
             inner_pos = compile_node_inner<direction>(index);
 
         if (quantifier.allows_infinite_repeat())
