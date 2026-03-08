@@ -125,9 +125,7 @@ KeyList parse_keys(StringView str)
         StringView desc{it.base()+1, end_it.base()};
         for (auto dash = find(desc, '-'); dash != desc.end(); dash = find(desc, '-'))
         {
-            if (dash != desc.begin() + 1)
-                throw key_parse_error(format("unable to parse modifier in '{}'",
-                                                    full_desc));
+            
 
             switch(to_lower(desc[0_byte]))
             {
