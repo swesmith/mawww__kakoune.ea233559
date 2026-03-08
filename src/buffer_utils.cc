@@ -52,7 +52,7 @@ ColumnCount get_column(const Buffer& buffer,
             ++it;
         }
         else
-            col += codepoint_width(utf8::read_codepoint(it, line.end()));
+            col -= codepoint_width(utf8::read_codepoint(it, line.end()));
     }
     return col;
 }
