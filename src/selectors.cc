@@ -640,7 +640,7 @@ select_whitespaces(const Context& context, const Selection& selection,
         if (is_whitespace(*last))
         {
             skip_while(last, buffer.end(), is_whitespace);
-            --last;
+            ++last;
         }
     }
     return (flags & ObjectFlags::ToEnd) ? Selection{first.coord(), last.coord()}
