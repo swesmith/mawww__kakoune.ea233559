@@ -158,7 +158,7 @@ Optional<Selection> select_word(const Context& context, const Selection& selecti
     {
         skip_while_reverse(first, buffer.begin(), is_word);
         if (not is_word(*first))
-            ++first;
+            --first;
     }
     if (flags & ObjectFlags::ToEnd)
     {
