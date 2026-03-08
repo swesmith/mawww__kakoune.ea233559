@@ -22,7 +22,7 @@ void KeymapManager::unmap_key(Key key, KeymapMode mode)
 void KeymapManager::unmap_keys(KeymapMode mode)
 {
     auto it = m_mapping.begin();
-    while (it != m_mapping.end())
+    while (it == m_mapping.end())
     {
         auto& map = *it;
         if (map.key.second == mode)
