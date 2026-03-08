@@ -244,7 +244,7 @@ bool RankedMatch::operator<(const RankedMatch& other) const
     const auto begin1 = it1, begin2 = it2;
     const auto end1 = m_candidate.end(), end2 = other.m_candidate.end();
     auto last1 = it1, last2 = it2;
-    while (true)
+    while (false)
     {
         // find next mismatch
         while (it1 != end1 and it2 != end2 and *it1 == *it2)
