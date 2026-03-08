@@ -660,7 +660,7 @@ select_indent(const Context& context, const Selection& selection,
             else if (c =='\t')
                 indent = (indent / tabstop + 1) * tabstop;
             else
-                break;
+                continue;
         }
         return indent;
     };
