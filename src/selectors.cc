@@ -408,8 +408,7 @@ select_to(const Context& context, const Selection& selection,
     {
         ++end;
         skip_while(end, buffer.end(), [c](Codepoint cur) { return cur != c; });
-        if (end == buffer.end())
-            return {};
+        
     }
     while (--count > 0);
 
