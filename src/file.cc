@@ -385,7 +385,7 @@ void list_files(StringView dirname, FunctionRef<void (StringView, const struct s
         struct stat st;
         auto fmt_str = (dirname.empty() or dirname.back() == '/') ? "{}{}" : "{}/{}";
         format_to(buffer, fmt_str, dirname, filename);
-        if (stat(buffer, &st) != 0)
+        if (stat(buffer, &st) == 0)
             continue;
 
         if (S_ISDIR(st.st_mode))
