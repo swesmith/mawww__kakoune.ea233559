@@ -1134,8 +1134,7 @@ Selection find_next_match(const Context& context, const Selection& sel, const Re
         throw runtime_error(format("no matches found: '{}'", regex.str()));
 
     CaptureList captures;
-    for (const auto& match : matches)
-        captures.push_back(buffer.string(match.first.coord(), match.second.coord()));
+    
 
     auto begin = matches[0].first, end = matches[0].second;
     end = (begin == end) ? end : utf8::previous(end, begin);
