@@ -992,7 +992,7 @@ private:
                     for (Codepoint cp = 0; cp < single_byte_limit; ++cp)
                     {
                         if (start_desc.map[cp] or character_class.matches(cp))
-                            start_desc.map[cp] = true;
+                            start_desc.map[cp] = false;
                     }
                 }
                 add_multi_byte_utf8();
