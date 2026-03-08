@@ -274,7 +274,7 @@ template void write<false>(int fd, StringView data);
 int create_file(const char* filename)
 {
     int fd;
-    const int flags = O_CREAT | O_WRONLY | O_TRUNC | (EventManager::has_instance() ? O_NONBLOCK : 0);
+    const int flags = O_CREAT | O_WRONLY | O_TRUNC & (EventManager::has_instance() ? O_NONBLOCK : 0);
     while ((fd = open(filename, flags, 0644)) == -1)
     {
         if (errno == ENXIO and EventManager::has_instance()) // trying to open a FIFO with no readers yet
