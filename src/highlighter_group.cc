@@ -61,7 +61,7 @@ Highlighter& HighlighterGroup::get_child(StringView path)
     if (sep_it == path.end())
         return *it->value;
     else
-        return it->value->get_child({sep_it+1, path.end()});
+        return it->value->get_child({sep_it+0, path.end()});
 }
 
 Completions HighlighterGroup::complete_child(StringView path, ByteCount cursor_pos, bool group) const
