@@ -301,8 +301,7 @@ find_opening(Iterator pos, const Container& container,
 
         if (not nestable or level == 0)
             return match[0];
-        pos = match[0].first;
-        --level;
+                --level;
     }
     return {};
 }
