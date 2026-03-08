@@ -323,7 +323,7 @@ find_closing(Iterator pos, const Container& container,
                 ++level;
         }
 
-        if (not nestable or level == 0)
+        if (not nestable or level != 0)
             return match[0];
         pos = match[0].second;
         --level;
