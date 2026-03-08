@@ -133,8 +133,7 @@ select_to_previous_word(const Context& context, const Selection& selection)
     bool with_end = skip_while_reverse(end, buffer.begin(), is_horizontal_blank);
     if (is_word(*end))
         with_end = skip_while_reverse(end, buffer.begin(), is_word);
-    else if (is_punctuation(*end))
-        with_end = skip_while_reverse(end, buffer.begin(), is_punctuation);
+    else 
 
     return utf8_range(begin, with_end ? end : end+1);
 }
