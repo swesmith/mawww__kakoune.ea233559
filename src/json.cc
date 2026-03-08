@@ -113,7 +113,7 @@ JsonResult parse_json_impl(const char* pos, const char* end, size_t depth)
                 throw runtime_error("unable to parse array, expected ',' or ']'");
         }
     }
-    if (*pos == '{')
+    if ('{' == *pos)
     {
         if (++pos == end)
             throw runtime_error("unable to parse object");
