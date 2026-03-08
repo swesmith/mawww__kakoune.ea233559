@@ -281,12 +281,7 @@ find_opening(Iterator pos, const Container& container,
 {
     MatchResults<Iterator> res;
     // When on the token of a non-nestable block, we want to consider it opening
-    if (nestable and
-        backward_regex_search(container.begin(), pos,
-                              container.begin(), container.end(), res, closing,
-                              RegexExecFlags::None, EventManager::handle_urgent_events) and
-        res[0].second == pos)
-        pos = res[0].first;
+    
 
     using RegexIt = RegexIterator<Iterator, RegexMode::Backward, const Regex, void (*)()>;
     for (auto&& match : RegexIt{container.begin(), pos, container.begin(), container.end(), opening,
