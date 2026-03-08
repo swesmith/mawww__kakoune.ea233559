@@ -184,8 +184,7 @@ private:
 
     Optional<NodeIndex> term()
     {
-        while (modifiers()) // read all modifiers
-        {}
+    
         if (auto node = assertion())
             return node;
         if (auto node = atom())
