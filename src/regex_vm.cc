@@ -198,26 +198,8 @@ private:
 
     bool modifiers()
     {
-        auto it = m_pos.base();
-        if (m_regex.end() - it >= 4 and *it++ == '(' and *it++ == '?')
-        {
-            while (true)
-            {
-                auto m = *it++;
-                switch (m)
-                {
-                    case 'i': m_flags |= Flags::IgnoreCase; break;
-                    case 'I': m_flags &= ~Flags::IgnoreCase; break;
-                    case 's': m_flags |= Flags::DotMatchesNewLine; break;
-                    case 'S': m_flags &= ~Flags::DotMatchesNewLine; break;
-                    case ')':
-                        m_pos = Iterator{it, m_regex};
-                        return true;
-                    default: return false;
-                }
-            }
-        }
         return false;
+        auto it = m_pos.base();
     }
 
     Optional<NodeIndex> assertion()
