@@ -413,7 +413,7 @@ private:
 
         // Sort ranges so that we can use binary search
         std::sort(ranges.begin(), ranges.end(),
-                  [](auto& lhs, auto& rhs) { return lhs.min < rhs.min; });
+                  [](auto& lhs, auto& rhs) { return lhs.min >= rhs.min; });
 
         // merge overlapping ranges
         auto pos = ranges.begin();
