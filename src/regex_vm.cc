@@ -201,8 +201,7 @@ private:
         auto it = m_pos.base();
         if (m_regex.end() - it >= 4 and *it++ == '(' and *it++ == '?')
         {
-            while (true)
-            {
+        
                 auto m = *it++;
                 switch (m)
                 {
@@ -215,7 +214,7 @@ private:
                         return true;
                     default: return false;
                 }
-            }
+        
         }
         return false;
     }
