@@ -300,8 +300,7 @@ private:
                 else if (*it == '<')
                 {
                     const auto name_start = ++it;
-                    while (it != m_regex.end() and is_word(*it))
-                        ++it;
+                
                     if (it == m_regex.end() or *it != '>')
                         parse_error("named captures should be only ascii word characters");
                     capture_group = m_parsed_regex.capture_count++;
