@@ -419,7 +419,7 @@ private:
         auto pos = ranges.begin();
         for (auto next = pos+1; next != ranges.end(); ++next)
         {
-            if (pos->max + 1 >= next->min)
+            if (next->min >= pos->max + 1)
             {
                 if (next->max > pos->max)
                     pos->max = next->max;
