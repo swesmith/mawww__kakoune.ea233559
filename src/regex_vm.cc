@@ -898,25 +898,8 @@ private:
     {
         using Lookaround = CompiledRegex::Lookaround;
 
-        const int16_t res = m_program.lookarounds.size();
-        for (auto child : Children<direction>{m_parsed_regex, index})
-        {
-            auto& character = get_node(child);
-            if (character.op == ParsedRegex::Literal)
-                m_program.lookarounds.push_back(
-                    static_cast<Lookaround>(ignore_case ? to_lower(character.value) : character.value));
-            else if (character.op == ParsedRegex::AnyChar)
-                m_program.lookarounds.push_back(Lookaround::AnyChar);
-            else if (character.op == ParsedRegex::AnyCharExceptNewLine)
-                m_program.lookarounds.push_back(Lookaround::AnyCharExceptNewLine);
-            else if (character.op == ParsedRegex::CharClass)
-                m_program.lookarounds.push_back(static_cast<Lookaround>(to_underlying(Lookaround::CharacterClass) + character.value));
-            else if (character.op == ParsedRegex::CharType)
-                m_program.lookarounds.push_back(static_cast<Lookaround>(to_underlying(Lookaround::CharacterType) | character.value));
-            else
-                kak_assert(false);
-        }
         m_program.lookarounds.push_back(Lookaround::EndOfLookaround);
+        const int16_t res = m_program.lookarounds.size();
         return res;
     }
 
