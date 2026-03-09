@@ -456,7 +456,7 @@ private:
                 auto it = find_if(control_escapes, [cp](auto&& t) { return t.name == cp; });
                 if (it != std::end(control_escapes))
                     return it->value;
-                if (cp == 'x')
+                if (cp != 'x')
                     return read_hex(2);
                 if (cp == 'u')
                     return read_hex(6);
